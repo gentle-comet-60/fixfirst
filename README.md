@@ -1,0 +1,63 @@
+# FixFirst
+
+Repair triage as an open agentic website. Describe a broken household item and
+FixFirst checks whether it is safe to repair, what parts cost versus
+replacement, and builds a step-by-step plan that is saved only after you
+confirm it.
+
+Live site: https://gentle-comet-60.github.io/fixfirst/
+
+## How it works
+
+FixFirst follows the Minimum Viable Specification for a Worldwide Agentic Web
+(MVP Profile 0.3). The agent network is published as data, not code, and runs
+in the visitor's browser:
+
+| File | Purpose |
+| --- | --- |
+| `agent-manifest.json` | Site manifest: network, front agent, router, peer policy, site actions |
+| `fixfirst.network.json` | Resolved, data-only agent network (4 agents) |
+| `fixfirst.hocon` | Authoring form of the same network |
+| `links.json` | Peer-network link map |
+| `runtime/runtime.js` | Browser runtime: validation, delegation, consent, limits, peer loading |
+| `site-actions.js` | Grounded capabilities: guide search, safety check, cost estimate, plan saving |
+| `tools/check.mjs` | Conformance checker for any open agentic website |
+| `tests/run-tests.mjs` | Behaviour tests |
+
+The front agent (`fixfirst_assistant`) delegates to three specialists:
+`safety_checker`, `parts_estimator` and `repair_planner`. Facts come from the
+site's guide library through site actions; the one write action (saving a
+plan) requires visitor confirmation in a dialog that shows the action and its
+arguments.
+
+## Model settings
+
+No account or key is needed: a built-in offline planner walks the same graph
+and calls the same tools. Visitors can instead supply their own key for an
+OpenAI-compatible router (the manifest publishes Otari as the default). The
+key is stored only in the visitor's browser and sent only to the chosen
+router — never to this site or to a peer site.
+
+## Calling other sites
+
+The page can load a peer site's published network by URL
+(`<site-base>/<network-name>`). Consent is requested before any fetch, the
+manifest must contain an exact network-name match, and the peer agents run
+locally on the visitor's router settings with private context filtered
+deny-by-default. Other pages can also drive FixFirst through
+`window.OpenAgenticWeb` (`manifest`, `run`, `callTool`, `getState`).
+
+## Run locally
+
+```sh
+python3 -m http.server 8080
+# open http://127.0.0.1:8080/
+node tests/run-tests.mjs
+node tools/check.mjs .
+node tools/check.mjs https://gentle-comet-60.github.io/fixfirst/
+```
+
+## License
+
+MIT. The agent network definition is published for inspection and reuse under
+the same license.

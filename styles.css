@@ -1,0 +1,42 @@
+:root{--teal:#0f766e;--ink:#14201e;--muted:#5b6b68;--bg:#f6f8f7;--card:#fff;--line:#dbe4e1;--warn:#b45309;--stop:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:56px 0 44px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;opacity:.85;margin:0}
+h1{font-size:3rem;margin:.1em 0}
+.lede{font-size:1.15rem;max-width:42em}
+.hero-links a{color:#ccfbf1;margin-right:16px;font-family:ui-monospace,monospace;font-size:.9rem}
+section{margin:36px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;cursor:pointer;font:inherit}
+.card:hover{border-color:var(--teal)}
+.card h3{margin:.2em 0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;background:#ccfbf1;color:#115e59}
+.badge.caution{background:#fef3c7;color:var(--warn)}
+.badge.stop{background:#fee2e2;color:var(--stop)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:60px;margin-bottom:14px}
+.msg{padding:12px 14px;border-radius:12px;white-space:pre-wrap;max-width:92%}
+.msg.user{align-self:flex-end;background:var(--teal);color:#fff}
+.msg.site{align-self:flex-start;background:#eef4f2}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:220px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer}
+button:hover{background:#115e59}
+.chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:#eef4f2;color:var(--ink);padding:6px 12px;font-size:.9rem}
+.trace{font-family:ui-monospace,monospace;font-size:.85rem;color:var(--muted);padding-left:20px}
+label{display:block;margin:10px 0}
+label input{display:block;width:100%;margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.muted{color:var(--muted)}
+.checks{list-style:none;padding:0}
+.checks li{padding:6px 0;border-bottom:1px solid var(--line)}
+.pass::before{content:"✓ ";color:var(--teal);font-weight:700}
+.fail::before{content:"✗ ";color:var(--stop);font-weight:700}
+.sr{position:absolute;left:-9999px}
+dialog{border:1px solid var(--line);border-radius:14px;max-width:480px;width:92%}
+dialog pre{background:#eef4f2;padding:10px;border-radius:8px;overflow:auto}
+footer{padding:28px 20px 44px}
+@media(prefers-color-scheme:dark){body{background:#0d1514;color:#e6efec}.card,.panel{background:#16211f;border-color:#26332f}.msg.site{background:#1d2b28}input{background:#0d1514;color:#e6efec;border-color:#26332f}.chips button{background:#1d2b28;color:#e6efec}}

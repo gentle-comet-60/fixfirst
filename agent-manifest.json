@@ -1,0 +1,79 @@
+{
+  "brand": "FixFirst \u2014 repair triage",
+  "networks": [
+    {
+      "name": "fixfirst",
+      "front_man": "fixfirst_assistant",
+      "hocon": "./fixfirst.network.json",
+      "description": "Ask whether a household item is safe and worth repairing. Safety check, parts cost versus replacement, and a confirmed repair plan.",
+      "tags": [
+        "repair",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "My kettle stopped heating. Is it worth repairing?",
+        "My bike tyre keeps going flat.",
+        "The bathroom tap drips all night.",
+        "My phone battery looks swollen."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open-with-consent",
+    "deny_origins": [],
+    "note": "A peer site is contacted only after the visitor approves a dialog naming its origin. The peer network runs in the visitor's browser and never receives the visitor's model key."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fixfirst",
+    "front_man": "fixfirst_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fixfirst",
+        "front_man": "fixfirst_assistant",
+        "aliases": [
+          "fixfirst",
+          "fixfirst_assistant"
+        ],
+        "url": "fixfirst"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "search_guides",
+      "safety_check",
+      "estimate_cost",
+      "add_to_repair_plan",
+      "get_repair_plan"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixFirst — repair triage</title>
+<meta name="description" content="FixFirst checks whether a household item is safe and worth repairing: safety first, parts cost versus replacement, then a confirmed repair plan. An open agentic website.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Community repair guide · open agentic website</p>
+    <h1>FixFirst</h1>
+    <p class="lede">Before you throw it away: is it safe to repair, what will parts cost,
+    and what are the steps? Describe the problem and the site's published agent
+    network checks safety first, then cost, then builds your plan.</p>
+    <div class="hero-links">
+      <a href="agent-manifest.json">agent-manifest.json</a>
+      <a href="fixfirst.network.json">fixfirst.network.json</a>
+      <a href="links.json">links.json</a>
+      <a href="#spec-check">Run the spec check</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="guides-h">
+    <h2 id="guides-h">Common repairs</h2>
+    <p class="muted">Pick one, or describe your own problem below.</p>
+    <div id="guides" class="grid"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="ask-h">
+    <h2 id="ask-h">Ask FixFirst</h2>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="ask-form">
+      <label class="sr" for="ask-input">Describe the problem</label>
+      <input id="ask-input" type="text" autocomplete="off"
+             placeholder="e.g. My kettle stopped heating. Is it worth repairing?">
+      <button type="submit" id="ask-btn">Ask</button>
+    </form>
+    <div class="chips" id="samples"></div>
+    <h3>What just happened</h3>
+    <ol id="trace" class="trace"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="plan-h">
+    <h2 id="plan-h">Your repair plan</h2>
+    <div id="plan"><p class="muted">Nothing saved yet. Plans are stored only in this browser.</p></div>
+    <button id="plan-clear" type="button">Clear saved plans</button>
+  </section>
+
+  <section class="panel" aria-labelledby="model-h">
+    <h2 id="model-h">Model settings</h2>
+    <p class="muted">FixFirst runs in your browser. With no key, a built-in offline
+    planner walks the same agent network. Add your own key for a model-backed run:
+    the key stays in this browser and is sent only to the router you choose —
+    never to this site or to any peer site.</p>
+    <label>Router base URL <input id="router-url" type="url" value="https://api.otari.ai/api/v1"></label>
+    <label>Model <input id="router-model" type="text" value="alibaba/qwen3.8-flash"></label>
+    <label>Your key <input id="router-key" type="password" autocomplete="off" placeholder="Stored only in this browser"></label>
+    <div class="row">
+      <button id="router-save" type="button">Save and use my key</button>
+      <button id="router-delete" type="button">Delete key, use offline planner</button>
+    </div>
+    <p id="router-status" class="muted" role="status"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="peer-h">
+    <h2 id="peer-h">Call another agentic website</h2>
+    <p class="muted">Paste a peer network URL (site base + network name). You will be
+    asked before anything is fetched. The peer's agents then run here, in your
+    browser, on your router settings — the peer site never receives your key.</p>
+    <form id="peer-form">
+      <label class="sr" for="peer-url">Peer network URL</label>
+      <input id="peer-url" type="url" placeholder="https://example.org/agents/transit">
+      <input id="peer-q" type="text" placeholder="Question for the peer network">
+      <button type="submit">Connect and ask</button>
+    </form>
+    <div id="peer-result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="spec-check" aria-labelledby="spec-h">
+    <h2 id="spec-h">Spec check</h2>
+    <p class="muted">Live check of this site against the Minimum Viable Specification
+    for a Worldwide Agentic Web (MVP Profile 0.3). The same checks ship as a
+    command-line tool in the repository for other publishers.</p>
+    <button id="spec-run" type="button">Run checks</button>
+    <ul id="spec-results" class="checks"></ul>
+  </section>
+</main>
+
+<footer class="wrap muted">
+  <p>FixFirst is a static site: no backend, no accounts, no tracking. Repair advice
+  is general guidance — when in doubt, stop and get a professional.</p>
+</footer>
+
+<dialog id="confirm-dialog">
+  <h2 id="confirm-title">Confirm</h2>
+  <p id="confirm-body"></p>
+  <pre id="confirm-args"></pre>
+  <div class="row">
+    <button id="confirm-yes" type="button">Approve</button>
+    <button id="confirm-no" type="button">Decline</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

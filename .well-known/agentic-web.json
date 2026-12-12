@@ -1,0 +1,8 @@
+{
+  "name": "FixFirst",
+  "manifest": "../agent-manifest.json",
+  "networks": [
+    "fixfirst"
+  ],
+  "spec": "Minimum Viable Specification for a Worldwide Agentic Web, MVP Profile 0.3"
+}

@@ -1,0 +1,42 @@
+# FixFirst agent network — authoring form.
+# fixfirst.network.json is the resolved, data-only form published for browsers.
+metadata {
+  description = "Repair triage for household items: safety check first, then parts cost versus replacement, then a step-by-step repair plan the visitor confirms before anything is saved."
+}
+llm_config {
+  model_name = "alibaba/qwen3.8-flash"
+}
+tools = [
+  {
+    name = "fixfirst_assistant"
+    function {
+      description = "Front agent. Triages a repair problem by delegating to the safety, cost and planning specialists, then gives one clear verdict: repair, get help, or replace."
+    }
+    instructions = "For every problem, first ask safety_checker, then parts_estimator, then repair_planner. Combine their answers into one verdict with the safety note first. Use only facts returned by your specialists."
+    tools = ["safety_checker", "parts_estimator", "repair_planner"]
+  },
+  {
+    name = "safety_checker"
+    function {
+      description = "Checks whether a repair is safe to attempt at home and names the stop conditions."
+    }
+    instructions = "Check the problem against the site safety data before anything else. Report the safety level, precautions, and stop conditions."
+    tools = ["website_safety_check", "website_search_guides"]
+  },
+  {
+    name = "parts_estimator"
+    function {
+      description = "Estimates parts cost, repair time and difficulty, and compares them with replacement cost."
+    }
+    instructions = "Estimate parts cost and time as ranges and compare with replacement. Facts come only from tool results."
+    tools = ["website_estimate_cost"]
+  },
+  {
+    name = "repair_planner"
+    function {
+      description = "Builds a step-by-step repair plan and, only after the visitor confirms, saves it to their repair plan list."
+    }
+    instructions = "Turn the matching guide into a short ordered plan. Saving is a write and needs visitor confirmation."
+    tools = ["website_add_to_repair_plan"]
+  }
+]
