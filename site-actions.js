@@ -110,7 +110,17 @@ const querySchema = { type: "object",
 
 export function createActions({ storage } = {}) {
   const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
-  const readPlan = () => { try { return JSON.parse(store?.getItem("fixfirst.plan") || "[]"); } catch { return []; } };
+  const readPlan = () => {
+    try {
+      const parsed = JSON.parse(store?.getItem("fixfirst.plan") || "[]");
+      // Anything that is not a list of saved plans (older format, hand-edited
+      // or corrupt storage) is treated as no plans rather than crashing.
+      return Array.isArray(parsed)
+        ? parsed.filter(p => p && typeof p === "object" &&
+                             typeof p.id === "string" && typeof p.title === "string")
+        : [];
+    } catch { return []; }
+  };
   const writePlan = plan => store?.setItem("fixfirst.plan", JSON.stringify(plan));
 
   return {

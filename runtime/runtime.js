@@ -10,7 +10,8 @@ export function validateManifest(manifest) {
   if (!manifest || typeof manifest !== "object") return ["manifest is not an object"];
   if (!Array.isArray(manifest.networks) || manifest.networks.length === 0)
     errors.push("manifest.networks must be a non-empty array");
-  for (const n of manifest.networks || []) {
+  for (const entry of Array.isArray(manifest.networks) ? manifest.networks : []) {
+    const n = entry && typeof entry === "object" ? entry : {};
     if (!n.name) errors.push("network entry missing name");
     if (!n.front_man) errors.push(`network ${n.name || "?"} missing front_man`);
     if (!n.hocon) errors.push(`network ${n.name || "?"} missing hocon`);
@@ -32,7 +33,8 @@ export function validateNetwork(network, frontMan) {
     return errors;
   }
   const names = new Set();
-  for (const agent of tools) {
+  for (const entry of tools) {
+    const agent = entry && typeof entry === "object" ? entry : {};
     if (!agent.name) { errors.push("agent missing name"); continue; }
     if (names.has(agent.name)) errors.push(`duplicate agent name: ${agent.name}`);
     names.add(agent.name);
@@ -45,8 +47,9 @@ export function validateNetwork(network, frontMan) {
   }
   if (frontMan && !names.has(frontMan))
     errors.push(`front agent not found in network: ${frontMan}`);
-  for (const agent of tools) {
-    for (const ref of agent.tools || []) {
+  for (const entry of tools) {
+    const agent = entry && typeof entry === "object" ? entry : {};
+    for (const ref of Array.isArray(agent.tools) ? agent.tools : []) {
       if (typeof ref === "string" && !names.has(ref) &&
           !ref.startsWith("website_") && !/^https?:\/\//.test(ref))
         errors.push(`agent ${agent.name} references unknown tool: ${ref}`);

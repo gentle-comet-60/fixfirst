@@ -9,7 +9,16 @@ Live site: https://gentle-comet-60.github.io/fixfirst/
 
 ## Proof you can run
 
-- **50 tests pass, 0 fail.** Run `node tests/run-tests.mjs`.
+- **100 tests pass, 0 fail.** Run `node tests/run-tests.mjs`. The second
+  fifty cover cross-file consistency (manifest, network, links, declared
+  actions and sample queries all agree), guide scoring ties, exact safety
+  and cost wording, saved-plan shape and ordering, malformed stored plans,
+  planner and router edge cases, dispatch fallbacks, the step limit, peer
+  definition resolution and inheritance, and the conformance checker
+  passing locally and failing cleanly on a missing target. Validators
+  return errors instead of crashing on malformed peer-supplied JSON, and a
+  stored plan in the wrong shape is treated as empty rather than breaking
+  the plan list.
 - **Refusal and guard paths are covered throughout.** Invalid manifests and
   networks are rejected field by field, private context stays filtered, a
   declined save writes nothing, a save with no working storage does not
