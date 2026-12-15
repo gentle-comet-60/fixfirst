@@ -7,6 +7,22 @@ confirm it.
 
 Live site: https://gentle-comet-60.github.io/fixfirst/
 
+## Proof you can run
+
+- **14 tests pass, 0 fail.** Run `node tests/run-tests.mjs`.
+- **9 of those tests cover refusal and guard paths.** Invalid networks are
+  rejected, private context stays filtered, a declined save writes nothing,
+  a swollen phone battery gets a stop answer with no home plan, runaway
+  calls hit the limit, and peer loading needs consent plus an exact network
+  name match.
+- **The conformance checker passes** on the local files and on the live
+  site. Run `node tools/check.mjs .` or
+  `node tools/check.mjs https://gentle-comet-60.github.io/fixfirst/`.
+- **8 repair guides across 7 categories** ground the answers, from kettles
+  and bike tyres to taps, washers, lamps and zips.
+- **4 agents** share the work: one front agent plus safety, parts and
+  planning specialists.
+
 ## How it works
 
 FixFirst follows the Minimum Viable Specification for a Worldwide Agentic Web
@@ -36,7 +52,7 @@ No account or key is needed: a built-in offline planner walks the same graph
 and calls the same tools. Visitors can instead supply their own key for an
 OpenAI-compatible router (the manifest publishes Otari as the default). The
 key is stored only in the visitor's browser and sent only to the chosen
-router — never to this site or to a peer site.
+router, never to this site or to a peer site.
 
 ## Calling other sites
 
