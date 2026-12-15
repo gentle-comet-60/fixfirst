@@ -155,9 +155,14 @@ export function createActions({ storage } = {}) {
           return { summary: `Plan not saved as a home repair: ${guide.title} needs a professional. ${guide.steps.join(" ")}` };
         const plan = readPlan();
         if (!plan.some(p => p.id === guide.id)) {
+          if (!store)
+            return { summary: `Plan not saved: storage is unavailable on this device, so "${guide.title}" could not be kept.` };
           plan.push({ id: guide.id, title: guide.title, minutes: guide.minutes,
                       tools: guide.tools, steps: guide.steps, savedAt: new Date().toISOString() });
-          writePlan(plan);
+          try { writePlan(plan); }
+          catch {
+            return { summary: `Plan not saved: storage on this device refused the write, so "${guide.title}" could not be kept.` };
+          }
         }
         const steps = guide.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
         return { summary: `Repair plan saved — ${guide.title} (about ${guide.minutes} minutes; tools: ${guide.tools.join(", ")}):\n${steps}` };

@@ -9,12 +9,19 @@ Live site: https://gentle-comet-60.github.io/fixfirst/
 
 ## Proof you can run
 
-- **14 tests pass, 0 fail.** Run `node tests/run-tests.mjs`.
-- **9 of those tests cover refusal and guard paths.** Invalid networks are
-  rejected, private context stays filtered, a declined save writes nothing,
-  a swollen phone battery gets a stop answer with no home plan, runaway
-  calls hit the limit, and peer loading needs consent plus an exact network
-  name match.
+- **50 tests pass, 0 fail.** Run `node tests/run-tests.mjs`.
+- **Refusal and guard paths are covered throughout.** Invalid manifests and
+  networks are rejected field by field, private context stays filtered, a
+  declined save writes nothing, a save with no working storage does not
+  claim success, a swollen phone battery gets a stop answer with no home
+  plan, unknown problems get no invented price, runaway calls hit the
+  invocation, depth and time limits, and peer loading needs consent before
+  any fetch plus an exact network name match, with the peer running isolated
+  from local actions and private context.
+- **Every guide is exercised.** All 8 guides are reachable by a realistic
+  problem statement, their cost ranges and safety levels are checked for
+  consistency, and the offline planner, model router request shape, tool
+  call parsing and error handling each have direct tests.
 - **The conformance checker passes** on the local files and on the live
   site. Run `node tools/check.mjs .` or
   `node tools/check.mjs https://gentle-comet-60.github.io/fixfirst/`.
